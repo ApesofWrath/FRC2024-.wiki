@@ -1,0 +1,1 @@
+The purpose of this wiki is to document the 2024 robot code. Lord save my soul.
