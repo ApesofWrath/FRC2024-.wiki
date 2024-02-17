@@ -49,3 +49,5 @@ The `m_shooterMotorLeftController`, `m_shooterMotorRightController`, and `m_rota
 `intakeshooter::Periodic()` consists of the state machine itself, a `switch` statement with `case`s for each possible value of `intakeshooterStates`. The motors are controlled by the code here using the following functions.
 * `SetControl()`: control the velocity of the Kraken motors
 * `SetReference‎()`: control the `rev::CANSparkMax::ControlType::kVelocity` and `rev::CANSparkMax::ControlType::kPosition` of Neo motors
+
+`m_BeambreakCanifier` is a `ctre::phoenix::CANifier` which we use to acess the status of two beam breaks, detecting the note's entrance and exit from the holding area. We do this by running the `GetGeneralInput()` function using class objects `ctre::phoenix::CANifier::LIMF` and `ctre::phoenix::CANifier::LIMR`, representing the forward limit and reverse limit ports. These ports are plugged in to the shooter and intake beam breaks respectively.
