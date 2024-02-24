@@ -1,6 +1,6 @@
 The IntakeShooter is a generic subsystem, driven by various motors. It is declared as a class.
 ## Initialization
-Initialized with 2 Krakens and 3 Neos. This is due to the acquisition of Krakens partway through construction.
+Initialized with 2 Krakens and 3 Neos. This is due to the acquisition of Krakens partway through construction. Also initialize the beam break.
 ### Krakens
 The Kraken motors are `m_intakeMotorLeft` and `m_intakeMotorRight`, and as such those motors benefit from the superior `phoenix6` API. They are initialized in the header as `ctre::phoenix6::hardware::TalonFX`. `m_intakeMotorRight` is set to follow `kIntakeMotorLeft`, the ID of the left motor.
 
@@ -13,12 +13,10 @@ They require `ctre::phoenix6::configs::MotorOutputConfigs`, `ctre::phoenix6::con
 * `WithSlot‎` changes the preset for the PID value, which we don't actually use. This is also why the PID is changed using slotZeroConfigs.
 * `WithEnableFOC‎` toggles FOC, an optimization feature which we do not use.
 ### Neos
-The Neo motors are `m_shooterMotorLeft`, `m_shooterMotorRight`, and `m_rotationMotor`, the shooter and mechanism pivot motors. Initialized as `rev::CANSparkMax`. Configuration requires lots of redundant calls which cannot be optimized.
+The Neo motors are `m_shooterMotorLeft`, `m_shooterMotorRight`, and `m_rotationMotor`, the shooter wheels and mechanism pivot motors. Initialized as `rev::CANSparkMax`. Configuration requires lots of redundant calls which cannot be optimized.
 * `RestoreFactoryDefaults()` does what it says on the tin.
 * `SetIdleMode()` makes motor coast in neutral.
 * `SetSmartCurrentLimit‎()` sets the limit of the current directed to that motor.
-
-`m_shooterMotorRight` is set to follow `m_shooterMotorLeft`.
 
 The `m_shooterMotorLeftController`, `m_shooterMotorRightController`, and `m_rotationMotorController` are the PID controllers of their corresponding motors, initialized as `rev::SparkPIDController` using their motor's `GetPIDController()` functions.
 * `SetP(0)`, `SetI(0)`, and `SetD(0)` set the PID values for the motor.
@@ -51,3 +49,8 @@ The `m_shooterMotorLeftController`, `m_shooterMotorRightController`, and `m_rota
 * `SetReference‎()`: control the `rev::CANSparkMax::ControlType::kVelocity` and `rev::CANSparkMax::ControlType::kPosition` of Neo motors
 
 `m_BeambreakCanifier` is a `ctre::phoenix::CANifier` which we use to acess the status of two beam breaks, detecting the note's entrance and exit from the holding area. We do this by running the `GetGeneralInput()` function using class objects `ctre::phoenix::CANifier::LIMF` and `ctre::phoenix::CANifier::LIMR`, representing the forward limit and reverse limit ports. These ports are plugged in to the shooter and intake beam breaks respectively.
+
+## TODO
+- neo encoders (m_shooter*Encoder) & associated functions
+- new m_rotationMotorController functions
+- modifications to state machine, esp dual auto/manual angling on spinup
