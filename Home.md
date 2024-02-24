@@ -1,1 +1,1 @@
-The purpose of this wiki is to document the 2024 robot code. Lord save my soul.
+The purpose of this wiki is to document the 2024 robot code. As of this year, our workflow involves making branches for each upcoming event and treating that as main.
